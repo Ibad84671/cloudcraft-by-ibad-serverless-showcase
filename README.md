@@ -1,4 +1,4 @@
-# ☁️ CloudCraft by Ibad
+# CloudCraft: AWS Serverless Architecture and Observability Showcase
 
 [![CI](https://github.com/Ibad84671/cloudcraft-by-ibad-serverless-showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/Ibad84671/cloudcraft-by-ibad-serverless-showcase/actions/workflows/ci.yml)
 [![AWS](https://img.shields.io/badge/AWS-Serverless-orange)](https://aws.amazon.com/)
