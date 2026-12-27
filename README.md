@@ -15,7 +15,7 @@ CloudCraft keeps the original showcase idea but turns it into a serious engineer
 - Clearly labelled **Simulation** mode versus **Live AWS** API mode
 - Animated request tracing across CloudFront → API Gateway → Lambda → DynamoDB
 - Developer-oriented request ID, status, latency, and log views
-- Real API Gateway HTTP API routes: `GET /items` and `PUT /items`
+- Real API Gateway HTTP API routes: public `GET /items` and IAM-authorized `PUT /items`
 - Lambda validation, structured errors, DynamoDB persistence, and CloudWatch logs
 - Private encrypted S3 origin behind CloudFront Origin Access Identity
 - AWS CloudFormation as the infrastructure source of truth
