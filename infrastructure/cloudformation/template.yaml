@@ -229,7 +229,9 @@ Resources:
             QueryString: false
             Cookies: {Forward: none}
         PriceClass: PriceClass_100
-        ViewerCertificate: {CloudFrontDefaultCertificate: true, MinimumProtocolVersion: TLSv1.2_2021}
+        ViewerCertificate:
+          CloudFrontDefaultCertificate: true
+          MinimumProtocolVersion: TLSv1.2_2021
         Restrictions:
           GeoRestriction: {RestrictionType: none}
 Outputs:
