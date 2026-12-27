@@ -23,6 +23,8 @@ jobs:
         run: |
           node --check src/lambda/get-items.js
           node --check src/lambda/put-items.js
+      - name: Verify inline Lambda source synchronization
+        run: node scripts/check-lambda-sync.js
       - name: Check frontend markers
         run: |
           test -f src/index.html
