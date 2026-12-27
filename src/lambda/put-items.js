@@ -17,6 +17,15 @@ exports.handler = async (event = {}, context) => {
     return { statusCode: 201, headers, body: JSON.stringify({ status: 'success', data: item, requestId: context.awsRequestId }) };
   } catch (error) {
     console.error(JSON.stringify({ requestId: context.awsRequestId, error: error.message }));
-    return { statusCode: 400, headers, body: JSON.stringify({ status: 'error', message: 'Invalid request', requestId: context.awsRequestId }) };
+    const invalidJson = error instanceof SyntaxError;
+    return {
+      statusCode: invalidJson ? 400 : 500,
+      headers,
+      body: JSON.stringify({
+        status: 'error',
+        message: invalidJson ? 'Invalid JSON request body' : 'Unable to save item',
+        requestId: context.awsRequestId
+      })
+    };
   }
 };
