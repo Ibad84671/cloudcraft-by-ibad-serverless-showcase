@@ -7,7 +7,7 @@
 
 > **An interactive AWS serverless architecture showcase, request tracer, and deployable reference stack.**
 
-CloudCraft keeps the original showcase idea but turns it into a serious engineering demo: explore the architecture visually, trace a request through the serverless path, inspect simulated observability output, or connect the UI to a deployed API.
+CloudCraft is a deployable reference application for exploring an AWS serverless request path. It combines a static frontend, API Gateway HTTP API, Lambda functions, DynamoDB, CloudFront, and CloudWatch logs. The interface includes a request trace and a local simulation for observability concepts.
 
 ## ✨ What it demonstrates
 
