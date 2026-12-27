@@ -10,6 +10,7 @@ CloudCraft is designed as a small reference architecture, not as a claim of prod
 - DynamoDB point-in-time recovery is enabled.
 - Lambda permissions are limited to the application table and CloudWatch log streams.
 - API input is validated before persistence.
+- The public read-only `GET /items` route is separated from `PUT /items`, which requires AWS IAM/SigV4 authorization; the HTTP API stage also applies request throttling.
 - Client responses avoid exposing internal exception details.
 - No AWS credentials are required by the browser.
 - CI has `contents: read` and performs IaC security scanning.
