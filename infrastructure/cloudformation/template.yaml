@@ -176,6 +176,7 @@ Resources:
     Properties:
       ApiId: !Ref HttpApi
       RouteKey: 'PUT /items'
+      AuthorizationType: AWS_IAM
       Target: !Sub 'integrations/${PutIntegration}'
   #checkov:skip=CKV_AWS_158:CloudWatch Logs uses service-managed encryption; access logs contain request metadata only and no application secrets.
   HttpApiAccessLogGroup:
@@ -189,6 +190,9 @@ Resources:
       ApiId: !Ref HttpApi
       StageName: '$default'
       AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
       AccessLogSettings:
         DestinationArn: !GetAtt HttpApiAccessLogGroup.Arn
         Format: '{"requestId":"$context.requestId","sourceIp":"$context.identity.sourceIp","requestTime":"$context.requestTime","httpMethod":"$context.httpMethod","routeKey":"$context.routeKey","status":"$context.status","protocol":"$context.protocol","responseLength":"$context.responseLength"}'
