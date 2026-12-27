@@ -202,14 +202,16 @@ Resources:
       FunctionName: !Ref GetItemsFunction
       Action: lambda:InvokeFunction
       Principal: apigateway.amazonaws.com
-      SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*/*'
+      SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*/GET/items'
+      SourceAccount: !Ref AWS::AccountId
   PutPermission:
     Type: AWS::Lambda::Permission
     Properties:
       FunctionName: !Ref PutItemsFunction
       Action: lambda:InvokeFunction
       Principal: apigateway.amazonaws.com
-      SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*/*'
+      SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*/PUT/items'
+      SourceAccount: !Ref AWS::AccountId
   #checkov:skip=CKV_AWS_68:This low-traffic portfolio demo has no authenticated or sensitive frontend data; CloudFront WAF adds recurring charges and remains a documented production hardening option.
   #checkov:skip=CKV_AWS_86:CloudFront access logging is omitted for this low-traffic demo to avoid extra log storage costs; API access logs remain enabled.
   CloudFrontDistribution:
